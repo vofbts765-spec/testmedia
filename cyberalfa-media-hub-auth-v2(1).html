@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>CyberAlfa Media Hub | Account v2</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d17;--panel:#111a29;--panel2:#0d1522;--text:#edf5ff;--muted:#9cabc0;--line:rgba(164,190,225,.16);--cyan:#52e0df;--blue:#5688ff;--purple:#a56cff;--danger:#ff777e;--success:#62e6ad}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 10%,rgba(37,101,145,.19),transparent 36%),radial-gradient(ellipse at 90% 85%,rgba(116,63,165,.17),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:grid;place-items:center;padding:28px}
+    .shell{width:min(1040px,100%);min-height:650px;display:grid;grid-template-columns:1.02fr .98fr;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:rgba(13,21,34,.88);box-shadow:0 28px 90px rgba(0,0,0,.48);position:relative}
+    .shell:before{content:"";position:absolute;inset:-2px;pointer-events:none;border-radius:28px;background:linear-gradient(115deg,transparent 20%,rgba(82,224,223,.16),transparent 44%,rgba(165,108,255,.15),transparent 70%);filter:blur(18px);opacity:.8}
+    .brand{position:relative;padding:58px 54px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,rgba(15,36,57,.94),rgba(19,20,43,.93));border-right:1px solid var(--line);overflow:hidden}
+    .brand:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(82,224,223,.13);border-radius:50%;right:-190px;bottom:-160px;box-shadow:0 0 0 35px rgba(82,224,223,.025),0 0 0 75px rgba(165,108,255,.025)}
+    .logo{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.02em}.mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--purple));color:#07121f;font-weight:950;font-size:18px;box-shadow:0 8px 28px rgba(82,224,223,.19)}
+    .eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}.brand h1{font-size:clamp(34px,4vw,49px);line-height:1.08;letter-spacing:-.045em;margin:0 0 20px;max-width:460px}.brand h1 span{background:linear-gradient(90deg,var(--cyan),#9aabff 65%,#c29aff);background-clip:text;-webkit-background-clip:text;color:transparent}.intro{max-width:420px;color:#aebdd0;line-height:1.8;font-size:14px}.features{display:grid;gap:15px;margin-top:38px}.feature{display:flex;align-items:center;gap:12px;color:#d5e2f2;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px rgba(82,224,223,.65)}.brand-foot{position:relative;z-index:1;color:#71839c;font-size:11px;letter-spacing:.04em}
+    .form-side{position:relative;z-index:1;padding:54px clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:center}.form-head{margin-bottom:30px}.form-head .eyebrow{margin-bottom:10px}.form-head h2{font-size:29px;letter-spacing:-.035em;margin:0 0 9px}.form-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.tabs{display:flex;gap:6px;padding:5px;border:1px solid var(--line);background:rgba(4,10,18,.5);border-radius:12px;margin-bottom:23px}.tab{flex:1;border:0;background:transparent;color:#91a2ba;padding:11px 12px;border-radius:8px;font-weight:700;cursor:pointer;transition:.2s}.tab.active{background:linear-gradient(100deg,rgba(82,224,223,.17),rgba(86,136,255,.18));color:#f2fbff;box-shadow:inset 0 0 0 1px rgba(82,224,223,.22)}
+    form{display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font-size:12px;color:#bdcadd;font-weight:650}.field input{width:100%;border:1px solid rgba(151,177,211,.2);border-radius:10px;background:#0a1320;color:var(--text);padding:14px 14px;font-size:14px;outline:none;transition:.2s}.field input:focus{border-color:rgba(82,224,223,.72);box-shadow:0 0 0 3px rgba(82,224,223,.09)}.field input::placeholder{color:#60738d}.password-wrap{position:relative}.password-wrap input{padding-right:66px}.toggle-pass{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#89a0bd;font-size:11px;font-weight:750;cursor:pointer}.form-meta{display:flex;justify-content:flex-end;margin-top:-3px}.text-btn{padding:0;border:0;background:none;color:var(--cyan);font-size:12px;font-weight:700;cursor:pointer}.primary{border:0;border-radius:10px;padding:14px 18px;margin-top:4px;color:#07111d;font-weight:850;font-size:13px;letter-spacing:.025em;background:linear-gradient(100deg,var(--cyan),#7db6ff 60%,#b68cff);cursor:pointer;box-shadow:0 10px 25px rgba(76,159,219,.16);transition:transform .18s,filter .18s}.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.primary:disabled{opacity:.6;cursor:wait;transform:none}.notice{display:none;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.55;color:#cbd8e8;background:rgba(8,16,27,.8)}.notice.show{display:block}.notice.error{border-color:rgba(255,119,126,.35);color:#ffb5b9}.notice.success{border-color:rgba(98,230,173,.32);color:#a7f2ce}.account{display:none;border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(6,13,23,.54)}.account.show{display:block}.account h3{margin:0 0 7px;font-size:19px}.account p{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}.secondary{border:1px solid rgba(151,177,211,.25);border-radius:9px;background:transparent;color:#dce9f8;padding:10px 14px;font-weight:700;cursor:pointer}.small-note{color:#71839c;font-size:11px;line-height:1.65;margin:20px 0 0}.hidden{display:none!important}
+    @media(max-width:760px){body{padding:14px}.shell{grid-template-columns:1fr;min-height:0}.brand{padding:27px 26px 24px;border-right:0;border-bottom:1px solid var(--line)}.brand h1{font-size:34px}.intro{font-size:13px}.features{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.brand-foot{margin-top:25px}.form-side{padding:34px 25px 30px}.form-head{margin-bottom:23px}}
+    @media(max-width:390px){body{padding:8px}.shell{border-radius:18px}.brand{padding:23px 20px}.form-side{padding:28px 19px}.features{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand">
+      <div class="logo"><div class="mark">CA</div><span>CYBERALFA <span style="color:var(--cyan)">MEDIA HUB</span></span></div>
+      <div>
+        <p class="eyebrow">Research • Learning • Media</p>
+        <h1>Your space for <span>cyber knowledge.</span></h1>
+        <p class="intro">A dedicated home for tutorials, research demonstrations, proof-of-concepts and technical media — built around a community that learns responsibly.</p>
+        <div class="features">
+          <div class="feature"><i class="dot"></i> Research & tutorials</div>
+          <div class="feature"><i class="dot"></i> Video library</div>
+          <div class="feature"><i class="dot"></i> Community comments</div>
+          <div class="feature"><i class="dot"></i> Member accounts</div>
+        </div>
+      </div>
+      <div class="brand-foot">CYBERALFA MEDIA HUB · ACCOUNT ACCESS</div>
+    </section>
+
+    <section class="form-side">
+      <div class="form-head">
+        <p class="eyebrow">Member access</p>
+        <h2 id="heading">Welcome back</h2>
+        <p id="subheading">Sign in to continue to CyberAlfa Media Hub.</p>
+      </div>
+
+      <div id="authArea">
+        <div class="tabs" role="tablist" aria-label="Account action">
+          <button class="tab active" id="loginTab" type="button">Log in</button>
+          <button class="tab" id="registerTab" type="button">Create account</button>
+        </div>
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+        <form id="authForm" novalidate>
+          <div class="field hidden" id="nameField">
+            <label for="displayName">Display name</label>
+            <input id="displayName" type="text" maxlength="50" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+              <button class="toggle-pass" id="togglePassword" type="button">SHOW</button>
+            </div>
+          </div>
+          <div class="form-meta" id="forgotRow"><button class="text-btn" id="forgotBtn" type="button">Forgot password?</button></div>
+          <button class="primary" id="submitBtn" type="submit">SIGN IN</button>
+        </form>
+        <p class="small-note">By continuing, you agree to use this community responsibly. Your password is handled by Firebase Authentication; it is not stored in this website's database.</p>
+      </div>
+
+      <div id="accountArea" class="account">
+        <h3>You're signed in</h3>
+        <p id="accountEmail"></p>
+        <p id="accountStatus">Checking your Media Hub profile…</p>
+        <p style="margin:0 0 7px;color:#9cabc0;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Your Firebase User UID</p>
+        <p id="accountUid" style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;line-height:1.6;overflow-wrap:anywhere;margin-bottom:12px"></p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <a class="secondary" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Open Media Hub</a>
+          <button class="secondary" id="copyUidBtn" type="button">Copy UID</button>
+          <button class="secondary" id="logoutBtn" type="button">Log out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    // Firebase web configuration for CyberAlfa Media Hub.
+    const firebaseConfig = {
+      apiKey: "AIzaSyCU1BX4MAuB4FHV8NIXj8fwmLAWi3NC5Zo",
+      authDomain: "mediahub-d01e8.firebaseapp.com",
+      projectId: "mediahub-d01e8",
+      storageBucket: "mediahub-d01e8.firebasestorage.app",
+      messagingSenderId: "876183009566",
+      appId: "1:876183009566:web:6b2f67040ce19c8f42710f",
+      measurementId: "G-7GMCX5B1WF"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("authForm");
+    const notice = $("notice");
+    const loginTab = $("loginTab");
+    const registerTab = $("registerTab");
+    const nameField = $("nameField");
+    const emailInput = $("email");
+    const passwordInput = $("password");
+    const submitBtn = $("submitBtn");
+    const authArea = $("authArea");
+    const accountArea = $("accountArea");
+    let mode = "login";
+    let busy = false;
+
+    function showNotice(message, type = "") {
+      notice.textContent = message;
+      notice.className = `notice show ${type}`;
+    }
+    function clearNotice() {
+      notice.textContent = "";
+      notice.className = "notice";
+    }
+    function setBusy(value) {
+      busy = value;
+      submitBtn.disabled = value;
+      submitBtn.textContent = value ? "PLEASE WAIT…" : (mode === "login" ? "SIGN IN" : "CREATE ACCOUNT");
+    }
+    function setMode(nextMode) {
+      mode = nextMode;
+      clearNotice();
+      const isRegister = mode === "register";
+      loginTab.classList.toggle("active", !isRegister);
+      registerTab.classList.toggle("active", isRegister);
+      nameField.classList.toggle("hidden", !isRegister);
+      $("forgotRow").classList.toggle("hidden", isRegister);
+      $("heading").textContent = isRegister ? "Create your account" : "Welcome back";
+      $("subheading").textContent = isRegister ? "Join the CyberAlfa Media Hub community." : "Sign in to continue to CyberAlfa Media Hub.";
+      passwordInput.autocomplete = isRegister ? "new-password" : "current-password";
+      setBusy(false);
+    }
+    function friendlyError(error) {
+      const messages = {
+        "auth/email-already-in-use": "This email already has an account. Try logging in instead.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Please choose a stronger password with at least 8 characters.",
+        "auth/user-not-found": "No account was found for this email. Check the address or create an account.",
+        "auth/wrong-password": "The password is incorrect. Try again or reset it.",
+        "auth/invalid-credential": "Email or password is incorrect. Please check and try again.",
+        "auth/too-many-requests": "Too many attempts. Please wait a while and try again.",
+        "auth/network-request-failed": "Network connection failed. Check your internet and try again.",
+        "auth/operation-not-allowed": "Email/Password sign-in is not enabled in Firebase Authentication.",
+        "permission-denied": "Firestore denied the profile request. Check that the provided Firestore Security Rules have been published.",
+        "unavailable": "Firestore is temporarily unavailable. Check your internet and try again."
+      };
+      return messages[error.code] || `Could not complete the request (${error.code || "unknown error"}). Please try again.`;
+    }
+
+    async function ensureUserProfile(user) {
+      // Only verified users receive a profile document.
+      if (!user.emailVerified) return;
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnap = await getDoc(profileRef);
+      if (!profileSnap.exists()) {
+        await setDoc(profileRef, {
+          uid: user.uid,
+          displayName: user.displayName || "Member",
+          email: user.email,
+          createdAt: serverTimestamp()
+        });
+      }
+    }
+
+    async function updateAccountPanel(user) {
+      authArea.classList.add("hidden");
+      accountArea.classList.add("show");
+      $("accountEmail").textContent = `${user.displayName || "Member"} · ${user.email}`;
+      $("accountUid").textContent = user.uid;
+      $("accountStatus").textContent = "Syncing your secure Media Hub profile…";
+      try {
+        await ensureUserProfile(user);
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnap = await getDoc(adminRef);
+        $("accountStatus").textContent = adminSnap.exists()
+          ? "Admin access is enabled for this account."
+          : "Your profile is saved. This account currently has standard Member access.";
+      } catch (error) {
+        console.error("Profile sync error:", error);
+        $("accountStatus").textContent = "Signed in, but profile sync could not finish. Check that the new Firestore Security Rules have been published.";
+      }
+    }
+
+    loginTab.addEventListener("click", () => setMode("login"));
+    registerTab.addEventListener("click", () => setMode("register"));
+    $("togglePassword").addEventListener("click", () => {
+      const reveal = passwordInput.type === "password";
+      passwordInput.type = reveal ? "text" : "password";
+      $("togglePassword").textContent = reveal ? "HIDE" : "SHOW";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      clearNotice();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) {
+        showNotice("Please enter your email address and password.", "error");
+        return;
+      }
+      if (password.length < 8) {
+        showNotice("Please use a password with at least 8 characters.", "error");
+        return;
+      }
+      setBusy(true);
+      try {
+        if (mode === "register") {
+          const displayName = $("displayName").value.trim();
+          if (!displayName) throw new Error("Please enter your display name.");
+          const credential = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(credential.user, { displayName });
+          await sendEmailVerification(credential.user);
+          await signOut(auth);
+          showNotice("Account created. Verify the email using the link we sent, then log in here. Your Firestore profile will be created after verified login.", "success");
+        } else {
+          const credential = await signInWithEmailAndPassword(auth, email, password);
+          if (!credential.user.emailVerified) {
+            await sendEmailVerification(credential.user);
+            await signOut(auth);
+            showNotice("Please verify your email first. We have sent another verification link to your inbox.", "error");
+          } else {
+            showNotice("Login successful. Syncing your profile…", "success");
+          }
+        }
+      } catch (error) {
+        showNotice(error.message && !error.code ? error.message : friendlyError(error), "error");
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    $("forgotBtn").addEventListener("click", async () => {
+      clearNotice();
+      const email = emailInput.value.trim();
+      if (!email) {
+        showNotice("Enter your email address first, then select Forgot password again.", "error");
+        emailInput.focus();
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showNotice("If an account exists for this address, a password-reset email has been sent.", "success");
+      } catch (error) {
+        showNotice(friendlyError(error), "error");
+      }
+    });
+
+    $("copyUidBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(auth.currentUser?.uid || "");
+        showNotice("Your Firebase User UID has been copied.", "success");
+      } catch {
+        showNotice("Select and copy the UID shown above.", "error");
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        showNotice("You have logged out.", "success");
+      } catch (error) {
+        showNotice(friendlyError(error), "error");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user && user.emailVerified) {
+        await updateAccountPanel(user);
+      } else {
+        authArea.classList.remove("hidden");
+        accountArea.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
